@@ -75,3 +75,29 @@ Both of these cases test an algorithm's worst-case performance when an environme
 | suboptimal_std | 1 | Reward variability for suboptimal arms. | 
 
 v0: Initial version of the environment
+
+# Fatigue Bandit
+
+## Overview
+The **Fatigue Bandit** is a nonstandard bandit problem where arms experience diminishing returns when pulled too frequently. This introduces a *restless* element to the problem, where optimal strategies must balance immediate reward with long-term sustainability.  Each arm in the Fatigue Bandit has a *base mean* reward that degrades with consecutive selections. However, when an arm is not chosen, it gradually recovers towards its original mean. This dynamic creates an exploration-exploitation dilemma with an additional temporal component.
+
+- **Fatigue Effect**: Selecting an arm reduces its effective mean reward based on a *fatigue rate*.
+- **Recovery Effect**: Unselected arms recover towards their base means at a *recovery rate*.
+- **Stochastic Rewards**: The observed reward from each arm follows a Gaussian distribution with a tunable standard deviation.
+- **Minimum Reward Constraint**: Arms cannot fall below a specified minimum reward threshold.
+
+| Parameter       | Description |
+|---------------|-------------|
+| `arms`         | Number of arms in the bandit. |
+| `base_mean`    | Mean reward value of each arm before fatigue effects. |
+| `mean_variability` | Range of variation in the base mean rewards across arms. |
+| `fatigue_rate` | The rate at which an arm's reward decreases when pulled. |
+| `recovery_rate` | The rate at which an arm's reward recovers when not selected. |
+| `min_reward`   | The minimum possible mean reward for an arm. |
+| `reward_std`   | Standard deviation of the reward distribution. |
+| `seed`         | Random seed for reproducibility. |
+
+## Relation to Literature
+The Fatigue Bandit shares similarities with **Restless Bandits with Controlled Restarts** ([Ortner & Aalto, 2019](https://arxiv.org/pdf/1910.14354)). However, our formulation simplifies the problem by focusing on *passive recovery* rather than explicit restart mechanisms.
+
+
