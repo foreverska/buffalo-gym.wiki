@@ -87,7 +87,7 @@ v0: Initial version of the environment
 
 # Infinite Armed Bandit
 
-In contrast to the K-armed Bandit, which has a finite number of arms, the infinite-armed bandit has a real-valued input and gives a reward based on an unknown polynomial function.  This environment characterizes an algorithm's ability to optimize when faced with a continuous action space.  The real-valued input ranges from— -inf to +inf and is normalized from 0 to 1.   The infinite-armed bandit problem is particularly relevant for problems involving continuous optimization, such as hyperparameter tuning or robotic control tasks.
+In contrast to the K-armed Bandit, which has a finite number of arms, the infinite-armed bandit has a real-valued input and gives a reward based on an unknown polynomial function.  This environment characterizes an algorithm's ability to optimize when faced with a continuous action space.  The real-valued input ranges from— -inf to +inf.   The infinite-armed bandit problem is particularly relevant for problems involving continuous optimization, such as hyperparameter tuning or robotic control tasks.
 
 We wrote this environment to the description found in a Wikipedia article summarizing a paywalled research paper.  While the exact details of the original study remain unavailable, we have designed the parameters to approximate the challenges described reasonably.
 
@@ -95,7 +95,7 @@ To increase difficulty, a researcher can increase the degree of the polynomial t
 
 | Parameter | Default | Description|
 |------------|---------|------------|
-| degree | 3 | Degree of polynomial which defines the reward function
+| degree | 2 | Degree of polynomial which defines the reward function
 | dynamic_rate | None | number of pulls between drawing a new polynomial, NONE if not dynamic.
 | seed | None |  The randomness seed, none indicates not to seed. |
 | std_deviation | 0.1 | randomness around reward function |
