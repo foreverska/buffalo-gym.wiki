@@ -40,6 +40,7 @@ By narrowing the difference between optimal and suboptimal arm means or increasi
 | min_suboptimal_mean | 0 | Minimum value of suboptimal arm mean when drawn |
 | max_suboptimal_mean | 5 | Maximum value of suboptimal arm mean when drawn |
 | suboptimal_std | 1 | Reward variability for suboptimal arms. | 
+| arm_acceleration | 10 | acceleration per step towards target arm values. |
 
 v0: Initial version of the environment
 
